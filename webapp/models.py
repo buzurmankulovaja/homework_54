@@ -32,10 +32,12 @@ class Product(models.Model):
         verbose_name='Описание товара'
     )
     category = models.ForeignKey(
-        Category,
-        on_delete=models.CASCADE,
+    'webapp.Category',
+        on_delete=models.RESTRICT,
         related_name='products',
-        verbose_name='Категория'
+        verbose_name='Категория',
+        null=False,
+        blank=False
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
