@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+    {% for product in products %}
+    <div class="col-12 col-md-6">
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{{ product.image }}" class="img-fluid rounded-start" alt="{{ product.name }}">
+                </div>
+                <div class="col-md-8 d-flex flex-column">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.category.name }}</p>
+                        <p class="fw-bold">Цена: {{ product.price }}$</p>
+                    </div>
+                    <div class="card-footer mt-auto">
+                        <a href="{% url 'product_view' product.id %}" class="btn btn-primary">Подробнее...</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

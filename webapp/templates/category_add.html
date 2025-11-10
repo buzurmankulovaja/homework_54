@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить категорию{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4 text-center">Добавить категорию</h2>
+
+    <form method="post" class="card p-4 shadow-sm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Название категории</label>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Введите название категории" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Описание (необязательно)</label>
+            <textarea name="description" id="description" class="form-control" rows="3" placeholder="Введите описание (по желанию)"></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn btn-primary">Добавить категорию</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
